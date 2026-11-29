@@ -87,10 +87,10 @@ function TimelineTopSection({ webid }: TimelineTopSectionProps) {
       </ProfileHero>
       <NavRow>
         <SectionHeader>
-          <Link to={`/${webid}/`}>
+          <Link to={`/${encodeURIComponent(webid)}/`}>
             <SectionHeaderItem>About</SectionHeaderItem>
           </Link>
-          <Link to={`/${webid}/friends/`}>
+          <Link to={`/${encodeURIComponent(webid)}/friends/`}>
             <SectionHeaderItem>Friends</SectionHeaderItem>
           </Link>
         </SectionHeader>
