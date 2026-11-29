@@ -38,6 +38,16 @@ declare module "@solid/react" {
     children?: (item: SolidTerm) => ReactNode;
   }>;
 
+  /**
+   * Evaluates an LDflex expression. In list mode the result is the matching
+   * terms (empty until any arrive). `pending` stays true until the query
+   * settles, and `error` is set when it fails.
+   */
+  export function useLDflex(
+    expression: string,
+    listMode: true
+  ): [SolidTerm[], boolean, unknown];
+
   /** Injects the logged-in user's WebID into the wrapped component as `webId`. */
   export function withWebId<P extends { webId?: string }>(
     Component: FC<P>

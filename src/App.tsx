@@ -8,11 +8,8 @@ import { sizes } from "./theme";
 const AppWrapper = styled.div`
   height: 100%;
   display: grid;
-  grid-template-rows: ${sizes.navbarHeight} 1fr;
+  grid-template-rows: ${sizes.navbarHeight} minmax(0, 1fr);
   grid-template-columns: 100%;
-`;
-
-const LoggedInContent = styled.div`
   text-align: left;
 `;
 
@@ -21,9 +18,7 @@ function App() {
     <Router>
       <AppWrapper>
         <LoggedIn>
-          <LoggedInContent>
-            <MainView />
-          </LoggedInContent>
+          <MainView />
         </LoggedIn>
         <LoggedOut>
           <Login />

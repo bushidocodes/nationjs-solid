@@ -10,6 +10,7 @@ vi.mock("@solid/react", () => ({
   withWebId: (Component: ComponentType<{ webId?: string }>) => Component,
   List: ({ container }: { container?: (items: ReactNode[]) => ReactNode }) =>
     container ? container([]) : null,
+  useLDflex: () => [[], false, undefined],
 }));
 
 const webid = "https://example.com/100%done#me";
