@@ -25,13 +25,14 @@ function NavBarRoute() {
 function ProfileRoutes() {
   const webid = useParams().webid ?? "";
   return (
-    <>
+    // Remount when the WebID changes so a previous render error does not stick.
+    <ProfileErrorBoundary key={webid}>
       <TimelineTopSection webid={webid} />
       <Routes>
         <Route path="/" element={<AboutSection webid={webid} />} />
         <Route path="/friends/" element={<FriendsSection webid={webid} />} />
       </Routes>
-    </>
+    </ProfileErrorBoundary>
   );
 }
 
@@ -46,14 +47,7 @@ function MainView() {
         <MainContentCenterLoggedIn>
           <Routes>
             <Route path="/" element={<About />} />
-            <Route
-              path="/:webid/*"
-              element={
-                <ProfileErrorBoundary>
-                  <ProfileRoutes />
-                </ProfileErrorBoundary>
-              }
-            />
+            <Route path="/:webid/*" element={<ProfileRoutes />} />
           </Routes>
         </MainContentCenterLoggedIn>
       </MainContent>
