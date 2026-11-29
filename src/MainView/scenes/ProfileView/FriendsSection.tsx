@@ -1,4 +1,4 @@
-import { Image, List, Value } from "@solid/react";
+import { Image, type SolidTerm, useLDflex, Value } from "@solid/react";
 import { Link } from "react-router";
 import styled from "styled-components";
 import { colors } from "../../../theme";
@@ -61,37 +61,41 @@ interface FriendsSectionProps {
   webid: string;
 }
 
+function FriendCards({ friends }: { friends: SolidTerm[] }) {
+  return (
+    <FriendGrid>
+      {friends.map((elem) => (
+        <Link key={elem.id} to={`/${encodeURIComponent(elem.id)}`}>
+          <FriendGridItem>
+            <FriendImage src={`[${elem.id}].image`} />
+            <FriendName>
+              <Text>
+                <Value src={`[${elem.id}].name`} />
+              </Text>
+            </FriendName>
+          </FriendGridItem>
+        </Link>
+      ))}
+    </FriendGrid>
+  );
+}
+
 function FriendsSection({ webid }: FriendsSectionProps) {
+  const [friends, pending, error] = useLDflex(`[${webid}].friends`, true);
   return (
     <FriendsSectionWrapper>
       <SectionHeader>
         <h3>Friends</h3>
       </SectionHeader>
-      <List
-        src={`[${webid}].friends`}
-        container={(items) =>
-          items.length === 0 ? (
-            <EmptyMessage>
-              No friends listed in this SOLID profile.
-            </EmptyMessage>
-          ) : (
-            <FriendGrid>{items}</FriendGrid>
-          )
-        }
-      >
-        {(elem) => (
-          <Link key={elem.id} to={`/${encodeURIComponent(elem.id)}`}>
-            <FriendGridItem>
-              <FriendImage src={`[${elem.id}].image`} />
-              <FriendName>
-                <Text>
-                  <Value src={`[${elem.id}].name`} />
-                </Text>
-              </FriendName>
-            </FriendGridItem>
-          </Link>
-        )}
-      </List>
+      {friends.length > 0 ? (
+        <FriendCards friends={friends} />
+      ) : error ? (
+        <EmptyMessage>
+          Could not load friends from this SOLID profile.
+        </EmptyMessage>
+      ) : pending ? null : (
+        <EmptyMessage>No friends listed in this SOLID profile.</EmptyMessage>
+      )}
     </FriendsSectionWrapper>
   );
 }

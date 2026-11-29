@@ -10,6 +10,8 @@ import TimelineTopSection from "./scenes/ProfileView/TimelineTopSection";
 
 const MainContent = styled.div`
   height: 100%;
+  min-height: 0;
+  overflow: auto;
 `;
 
 const MainContentCenterLoggedIn = styled.div`
