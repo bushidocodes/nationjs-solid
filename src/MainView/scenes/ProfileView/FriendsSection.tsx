@@ -62,14 +62,13 @@ interface FriendsSectionProps {
 }
 
 function FriendsSection({ webid }: FriendsSectionProps) {
-  const decodedWebID = decodeURIComponent(webid);
   return (
     <FriendsSectionWrapper>
       <SectionHeader>
         <h3>Friends</h3>
       </SectionHeader>
       <List
-        src={`[${decodedWebID}].friends`}
+        src={`[${webid}].friends`}
         container={(items) =>
           items.length === 0 ? (
             <EmptyMessage>

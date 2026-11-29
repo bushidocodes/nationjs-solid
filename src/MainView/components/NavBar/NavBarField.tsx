@@ -40,9 +40,9 @@ interface NavBarFieldProps {
 }
 
 function NavBarField({ webid }: NavBarFieldProps) {
-  const [draftURI, setDraftURI] = useState(() =>
-    webid ? decodeURIComponent(webid) : ""
-  );
+  // The route param is already decoded. Decoding again throws on a literal "%"
+  // and turns a real "%20" into a space.
+  const [draftURI, setDraftURI] = useState(webid ?? "");
   const navigate = useNavigate();
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {

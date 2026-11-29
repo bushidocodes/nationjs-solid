@@ -72,25 +72,24 @@ interface TimelineTopSectionProps {
 }
 
 function TimelineTopSection({ webid }: TimelineTopSectionProps) {
-  const decodedWebID = decodeURIComponent(webid);
   return (
     <div>
       <ProfileHero>
         <AvatarWrapper>
           <AvatarReal>
-            <Image src={`[${decodedWebID}].image`} />
+            <Image src={`[${webid}].image`} />
           </AvatarReal>
         </AvatarWrapper>
         <ProfileName>
-          <Value src={`[${decodedWebID}].name`} />
+          <Value src={`[${webid}].name`} />
         </ProfileName>
       </ProfileHero>
       <NavRow>
         <SectionHeader>
-          <Link to={`/${webid}/`}>
+          <Link to={`/${encodeURIComponent(webid)}/`}>
             <SectionHeaderItem>About</SectionHeaderItem>
           </Link>
-          <Link to={`/${webid}/friends/`}>
+          <Link to={`/${encodeURIComponent(webid)}/friends/`}>
             <SectionHeaderItem>Friends</SectionHeaderItem>
           </Link>
         </SectionHeader>

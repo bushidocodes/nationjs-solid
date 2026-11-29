@@ -27,18 +27,37 @@ const SubSectionHeader = styled.h4`
   margin: 0px;
 `;
 
-const renderLinkedLI = (elem: SolidTerm) => (
-  <a key={elem.id} href={elem.id}>
-    <li>{elem.id}</li>
-  </a>
-);
+function httpHref(value: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return undefined;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    return undefined;
+  }
+  return url.href;
+}
+
+const renderLinkedLI = (elem: SolidTerm) => {
+  const href = httpHref(elem.id);
+  if (!href) {
+    return <li key={elem.id}>{elem.id}</li>;
+  }
+  return (
+    <a key={elem.id} href={href}>
+      <li>{elem.id}</li>
+    </a>
+  );
+};
 
 interface AboutSectionProps {
   webid: string;
 }
 
 function AboutSection({ webid }: AboutSectionProps) {
-  const decodedWebID = decodeURIComponent(webid);
+  const sourceHref = httpHref(webid);
   return (
     <SectionWrapper>
       <SectionHeader>
@@ -49,55 +68,56 @@ function AboutSection({ webid }: AboutSectionProps) {
         <ul>
           <li>
             First Name:
-            <Value src={`[${decodedWebID}].firstName`} />
+            <Value src={`[${webid}].firstName`} />
           </li>
           <li>
             Last Name:
-            <Value src={`[${decodedWebID}].familyName`} />
+            <Value src={`[${webid}].familyName`} />
           </li>
           <li>
             Nickname:
-            <Value src={`[${decodedWebID}].nick`} />
+            <Value src={`[${webid}].nick`} />
           </li>
           <li>
             Birthday:
-            <Value src={`[${decodedWebID}].birthday`} />
+            <Value src={`[${webid}].birthday`} />
           </li>
           <li>
             Age:
-            <Value src={`[${decodedWebID}].age`} />
+            <Value src={`[${webid}].age`} />
           </li>
           <li>
             Gender:
-            <Value src={`[${decodedWebID}].gender`} />
+            <Value src={`[${webid}].gender`} />
           </li>
         </ul>
         <SubSectionHeader>Pages</SubSectionHeader>
         <ul>
-          <List src={`[${decodedWebID}].weblog`} container={(items) => items}>
+          <List src={`[${webid}].weblog`} container={(items) => items}>
             {renderLinkedLI}
           </List>
-          <List src={`[${decodedWebID}].homepage`} container={(items) => items}>
+          <List src={`[${webid}].homepage`} container={(items) => items}>
             {renderLinkedLI}
           </List>
-          <List src={`[${decodedWebID}].page`} container={(items) => items}>
+          <List src={`[${webid}].page`} container={(items) => items}>
             {renderLinkedLI}
           </List>
-          <List
-            src={`[${decodedWebID}].publications`}
-            container={(items) => items}
-          >
+          <List src={`[${webid}].publications`} container={(items) => items}>
             {renderLinkedLI}
           </List>
-          <List src={`[${decodedWebID}].account`} container={(items) => items}>
+          <List src={`[${webid}].account`} container={(items) => items}>
             {renderLinkedLI}
           </List>
         </ul>
         <SubSectionHeader>Source Data</SubSectionHeader>
         <ul>
-          <a href={decodedWebID}>
-            <li>{decodedWebID}</li>
-          </a>
+          {sourceHref ? (
+            <a href={sourceHref}>
+              <li>{webid}</li>
+            </a>
+          ) : (
+            <li>{webid}</li>
+          )}
         </ul>
       </SectionBody>
     </SectionWrapper>
