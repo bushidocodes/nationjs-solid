@@ -14,6 +14,7 @@
 
 # misc
 .DS_Store
+.netlify
 .playwright-mcp/
 .env.local
 .env.development.local

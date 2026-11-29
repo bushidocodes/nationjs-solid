@@ -42,6 +42,26 @@ it("does not turn a percent-encoded sequence into a space", () => {
   expect(screen.getByText(`[${webid}].familyName`)).toBeTruthy();
 });
 
+it("puts http and https links inside list items", () => {
+  const { container } = render(
+    <AboutSection webid="https://example.com/#me" />
+  );
+
+  for (const name of [
+    "https://example.com/blog",
+    "http://example.com/site",
+    "https://example.com/#me",
+  ]) {
+    const link = screen.getByRole("link", { name });
+    expect(link.tagName).toBe("A");
+    expect(link.parentElement?.tagName).toBe("LI");
+    expect(link.querySelector("li")).toBeNull();
+  }
+
+  expect(container.querySelector("a > li")).toBeNull();
+  expect(container.querySelectorAll("li > a")).toHaveLength(3);
+});
+
 it("only links http and https terms from the profile", () => {
   render(<AboutSection webid="javascript:alert(document.domain)" />);
 
