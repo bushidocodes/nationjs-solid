@@ -46,9 +46,9 @@ const renderLinkedLI = (elem: SolidTerm) => {
     return <li key={elem.id}>{elem.id}</li>;
   }
   return (
-    <a key={elem.id} href={href}>
-      <li>{elem.id}</li>
-    </a>
+    <li key={elem.id}>
+      <a href={href}>{elem.id}</a>
+    </li>
   );
 };
 
@@ -111,13 +111,7 @@ function AboutSection({ webid }: AboutSectionProps) {
         </ul>
         <SubSectionHeader>Source Data</SubSectionHeader>
         <ul>
-          {sourceHref ? (
-            <a href={sourceHref}>
-              <li>{webid}</li>
-            </a>
-          ) : (
-            <li>{webid}</li>
-          )}
+          <li>{sourceHref ? <a href={sourceHref}>{webid}</a> : webid}</li>
         </ul>
       </SectionBody>
     </SectionWrapper>
